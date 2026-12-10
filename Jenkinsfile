@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -11,7 +12,7 @@ pipeline {
 
         stage('Checkout') {
             steps {
-                echo 'Downloading source code'
+                echo "Building branch: ${env.BRANCH_NAME}"
                 checkout scm
             }
         }
@@ -51,6 +52,39 @@ pipeline {
                                  fingerprint: true
             }
         }
+
+        stage('Development') {
+            when {
+                branch 'dev'
+            }
+            steps {
+                echo 'Development branch selected'
+                echo 'Target environment: DEV'
+                echo 'Target port: 8085'
+            }
+        }
+
+        stage('Quality Assurance') {
+            when {
+                branch 'QA'
+            }
+            steps {
+                echo 'QA branch selected'
+                echo 'Target environment: QA'
+                echo 'Target port: 8086'
+            }
+        }
+
+        stage('User Acceptance Testing') {
+            when {
+                branch 'UAT'
+            }
+            steps {
+                echo 'UAT branch selected'
+                echo 'Target environment: UAT'
+                echo 'Target port: 8087'
+            }
+        }
     }
 
     post {
@@ -60,11 +94,11 @@ pipeline {
         }
 
         success {
-            echo 'CI Pipeline completed successfully!'
+            echo "Pipeline successful for ${env.BRANCH_NAME}"
         }
 
         failure {
-            echo 'CI Pipeline failed. Check console logs.'
+            echo "Pipeline failed for ${env.BRANCH_NAME}"
         }
     }
 }
