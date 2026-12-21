@@ -2,22 +2,6 @@
 pipeline {
     agent any
 
-    triggers {
-        GenericTrigger(
-            causeString: 'Triggered by GitHub push to $ref',
-
-            genericVariables: [
-                [key: 'ref', value: '$.ref']
-            ],
-
-            regexpFilterText: '$ref',
-
-            regexpFilterExpression: "^refs/heads/${env.BRANCH_NAME}\$",
-
-            tokenCredentialId: 'github-webhook-token'
-        )
-    }
-
     options {
         skipDefaultCheckout(true)
         timestamps()
@@ -101,6 +85,16 @@ pipeline {
                 echo 'Target port: 8087'
             }
         }
+
+        stage('Production') {
+            when {
+                branch 'main'
+            }
+            steps {
+                echo 'Production branch selected'
+                echo 'Target environment: PROD'
+            }
+        }
     }
 
     post {
@@ -118,5 +112,3 @@ pipeline {
         }
     }
 }
-
-
