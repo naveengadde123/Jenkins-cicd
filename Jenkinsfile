@@ -1,15 +1,20 @@
+
 pipeline {
     agent any
 
     triggers {
         GenericTrigger(
             causeString: 'Triggered by GitHub push to $ref',
+
             genericVariables: [
                 [key: 'ref', value: '$.ref']
             ],
+
             regexpFilterText: '$ref',
-            regexpFilterExpression: '^refs/heads/dev$',
-            token: 'grabslot123'
+
+            regexpFilterExpression: "^refs/heads/${env.BRANCH_NAME}\$",
+
+            tokenCredentialId: 'github-webhook-token'
         )
     }
 
