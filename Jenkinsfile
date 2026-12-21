@@ -13,6 +13,7 @@ pipeline {
         stage('Checkout') {
             steps {
                 echo "Building branch: ${env.BRANCH_NAME}"
+                echo "Testing automatic webhook trigger"
                 checkout scm
             }
         }
